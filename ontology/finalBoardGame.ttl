@@ -1,0 +1,862 @@
+@prefix : <http://www.dei.unipd.it/database2/boardGameOntology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.dei.unipd.it/database2/boardGameOntology#> .
+
+<http://www.dei.unipd.it/database2/boardGameOntology> rdf:type owl:Ontology ;
+                                                       owl:versionIRI <http://www.dei.unipd.it/database2/boardGameOntology> ;
+                                                       rdfs:comment """BoardGame ontology  is a resource and community that aims to be the definitive source for board game and card game content.
+BG ontology reports ranks, ratings, images, constructors, game's popularity and etc of each board game around the world,""" ,
+                                                                    """Team members:
+Kimia Abedini
+Seyedeh Sara Naziri Alhashem""" ,
+                                                                    """The Project of Course \"Graph databases\"
+Professor  \"Gianmaria Silvello\"""" .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasAnalysis
+:hasAnalysis rdf:type owl:ObjectProperty ;
+             rdfs:domain :Game ;
+             rdfs:range :analysis .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasCommunity
+:hasCommunity rdf:type owl:ObjectProperty ;
+              rdfs:domain :Game ;
+              rdfs:range :Community .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasConstructor
+:hasConstructor rdf:type owl:ObjectProperty ;
+                rdfs:domain :Game ;
+                rdfs:range :Constructor .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMechanics
+:hasMechanics rdf:type owl:ObjectProperty ;
+              rdfs:domain :Game ;
+              rdfs:range :Mechanic .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasPopularity
+:hasPopularity rdf:type owl:ObjectProperty ;
+               rdfs:domain :Game ;
+               rdfs:range :Popularity .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRanks
+:hasRanks rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdf:type owl:FunctionalProperty ;
+          rdfs:domain :Game ;
+          rdfs:range :Rank .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRating
+:hasRating rdf:type owl:ObjectProperty ;
+           rdfs:subPropertyOf owl:topObjectProperty ;
+           rdfs:domain :Game ;
+           rdfs:range :Rate .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRequirement
+:hasRequirement rdf:type owl:ObjectProperty ;
+                rdfs:domain :Game ;
+                rdfs:range :Requirment .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasSubcategory
+:hasSubcategory rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf owl:topObjectProperty ;
+                rdfs:domain :Game ;
+                rdfs:range :SubCategory .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasTheme
+:hasTheme rdf:type owl:ObjectProperty ;
+          rdfs:subPropertyOf owl:topObjectProperty ;
+          rdfs:domain :Game ;
+          rdfs:range :Theme .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasUser
+:hasUser rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf owl:topObjectProperty ;
+         rdfs:domain :Rate ;
+         rdfs:range :User .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//publishedIn
+:publishedIn rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf owl:topObjectProperty ;
+             rdfs:domain :Game ;
+             rdfs:range :Year .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//consTitle
+:consTitle rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf owl:topDataProperty ;
+           rdfs:domain :Constructor ;
+           rdfs:range xsd:string ;
+           rdfs:comment "this shows the name of constructor which is publisher or designer or artist" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasAllRatings
+:hasAllRatings rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdfs:domain :Rate ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "is a rating in the Class Rate" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasAvgRating
+:hasAvgRating rdf:type owl:DatatypeProperty ;
+              rdfs:domain :analysis ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "shows the average rating for each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasBayesAvgRating
+:hasBayesAvgRating rdf:type owl:DatatypeProperty ;
+                   rdfs:domain :analysis ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "This field appears to represent a Bayesian weighted average rating for each game. Bayesian methods are often used in statistics to update probabilities based on new evidence. In this context, it could be used to calculate a more accurate average rating for a game by considering factors such as the number of reviews." .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasComAgeRec
+:hasComAgeRec rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:domain :Community ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "it relates to community idea  about the minimum age of the people  who play the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasComBestPlayers
+:hasComBestPlayers rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain :Community ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "the community idea  says that how many players are the best for this specific board game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasComMaxPlaytime
+:hasComMaxPlaytime rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain :Community ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "community idea about the maximum time that a game takes for playing" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasComMinPlaytime
+:hasComMinPlaytime rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain :Community ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "community's idea about the minimum time that a game takes for playing" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasDescription
+:hasDescription rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdf:type owl:FunctionalProperty ;
+                rdfs:domain :Game ;
+                rdfs:range xsd:string ;
+                rdfs:comment "shows the description of the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasFamily
+:hasFamily rdf:type owl:DatatypeProperty ;
+           rdfs:subPropertyOf owl:topDataProperty ;
+           rdfs:domain :Game ;
+           rdfs:range xsd:string ;
+           rdfs:comment "shows the family of the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasGameWeight
+:hasGameWeight rdf:type owl:DatatypeProperty ;
+               rdfs:domain :analysis ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "shows the complexity of a game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasImage
+:hasImage rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf owl:topDataProperty ;
+          rdf:type owl:FunctionalProperty ;
+          rdfs:domain :Game ;
+          rdfs:range xsd:string ;
+          rdfs:comment "shows the image path of a game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasKickstarted
+:hasKickstarted rdf:type owl:DatatypeProperty ;
+                rdfs:subPropertyOf owl:topDataProperty ;
+                rdfs:domain :Game ;
+                rdfs:range xsd:integer ;
+                rdfs:comment "is this game in the kickstarted or no" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasLow_Exp_Artist
+:hasLow_Exp_Artist rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain :Game ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "if it is 1 it means that we had more than 3 artists that we couldnt list them because they were not famous." .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasLow_Exp_Designer
+:hasLow_Exp_Designer rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain :Game ;
+                     rdfs:range xsd:integer ;
+                     rdfs:comment "if it is 1 it means that we had more than 3 designers that we couldnt list them because they were not famous." .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasLow_Exp_Publisher
+:hasLow_Exp_Publisher rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdfs:domain :Game ;
+                      rdfs:range xsd:integer ;
+                      rdfs:comment "if it is 1 it means that we had more than 3 publishers that we couldnt list them because they were not famous." .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasManufacturerAgeRecommendation
+:hasManufacturerAgeRecommendation rdf:type owl:DatatypeProperty ;
+                                  rdfs:subPropertyOf owl:topDataProperty ;
+                                  rdfs:domain :Requirment ;
+                                  rdfs:range xsd:integer ;
+                                  rdfs:comment "the age requirement that the manufacturer suggested" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasManufacturerStatedPlayTime
+:hasManufacturerStatedPlayTime rdf:type owl:DatatypeProperty ;
+                               rdfs:subPropertyOf owl:topDataProperty ;
+                               rdfs:domain :Requirment ;
+                               rdfs:range xsd:integer ;
+                               rdfs:comment "shows the manufacturer stated play time" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMaxPlayers
+:hasMaxPlayers rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdfs:domain :Requirment ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "the manufacturer maximum time  suggestion for dedicating to each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMecDescription
+:hasMecDescription rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdfs:domain :Mechanic ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "shows the description for each Mechanic" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMecLink
+:hasMecLink rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain :Mechanic ;
+            rdfs:range xsd:string ;
+            rdfs:comment "shows the Link for each mechanic" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMectitle
+:hasMectitle rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain :Mechanic ;
+             rdfs:range xsd:string ;
+             rdfs:comment "shows the title (name) of each Mechanic" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasMinPlayers
+:hasMinPlayers rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdfs:domain :Requirment ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "manufacturer suggestion for minimum number of people for playing the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasName
+:hasName rdf:type owl:DatatypeProperty ;
+         rdfs:subPropertyOf owl:topDataProperty ;
+         rdfs:domain :Game ;
+         rdfs:range xsd:string ;
+         rdfs:comment "shows the name of each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumExpansions
+:hasNumExpansions rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdfs:domain :Game ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "shows the number of expansions for each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumImplementation
+:hasNumImplementation rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdfs:domain :Game ;
+                      rdfs:range xsd:integer ;
+                      rdfs:comment "shows the number of implementations for each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumOfAlternates
+:hasNumOfAlternates rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdfs:domain :Game ;
+                    rdfs:range xsd:integer ;
+                    rdfs:comment "shows the number of alternate versions for the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumOwned
+:hasNumOwned rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :Popularity ;
+             rdfs:range xsd:integer ;
+             rdfs:comment "shows the number of people who have this game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumWant
+:hasNumWant rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain :Popularity ;
+            rdfs:range xsd:integer ;
+            rdfs:comment "shows the number of people who added this game to their wanted list" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumWish
+:hasNumWish rdf:type owl:DatatypeProperty ;
+            rdfs:subPropertyOf owl:topDataProperty ;
+            rdfs:domain :Popularity ;
+            rdfs:range xsd:integer ;
+            rdfs:comment "shows the number of people who added this game to theit wish list" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasNumberOfUserRatings
+:hasNumberOfUserRatings rdf:type owl:DatatypeProperty ;
+                        rdfs:domain :analysis ;
+                        rdfs:range xsd:integer ;
+                        rdfs:comment "number of users rated the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankINBoardgames
+:hasRankINBoardgames rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain :Rank ;
+                     rdfs:range xsd:integer ;
+                     rdfs:comment "an integer number which shows the rank of the game in board games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInAbstracts
+:hasRankInAbstracts rdf:type owl:DatatypeProperty ;
+                    rdfs:subPropertyOf owl:topDataProperty ;
+                    rdf:type owl:FunctionalProperty ;
+                    rdfs:domain :Rank ;
+                    rdfs:range xsd:integer ;
+                    rdfs:comment "an integer number which shows the rank of the game in abstract games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInChildrensgames
+:hasRankInChildrensgames rdf:type owl:DatatypeProperty ;
+                         rdfs:subPropertyOf owl:topDataProperty ;
+                         rdf:type owl:FunctionalProperty ;
+                         rdfs:domain :Rank ;
+                         rdfs:range xsd:integer ;
+                         rdfs:comment "an integer number which shows the rank of the game in children games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInFamilygames
+:hasRankInFamilygames rdf:type owl:DatatypeProperty ;
+                      rdfs:subPropertyOf owl:topDataProperty ;
+                      rdf:type owl:FunctionalProperty ;
+                      rdfs:domain :Rank ;
+                      rdfs:range xsd:integer ;
+                      rdfs:comment "an integer number which shows the rank of the game in family games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInPartygames
+:hasRankInPartygames rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdf:type owl:FunctionalProperty ;
+                     rdfs:domain :Rank ;
+                     rdfs:range xsd:integer ;
+                     rdfs:comment "an integer number which shows the rank of the game in party games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInStrategygames
+:hasRankInStrategygames rdf:type owl:DatatypeProperty ;
+                        rdfs:subPropertyOf owl:topDataProperty ;
+                        rdf:type owl:FunctionalProperty ;
+                        rdfs:domain :Rank ;
+                        rdfs:range xsd:integer ;
+                        rdfs:comment "an integer number which shows the rank of the game in strategy games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInThematic
+:hasRankInThematic rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdf:type owl:FunctionalProperty ;
+                   rdfs:domain :Rank ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "an integer number which shows the rank of the game in thematic games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankInWargames
+:hasRankInWargames rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdf:type owl:FunctionalProperty ;
+                   rdfs:domain :Rank ;
+                   rdfs:range xsd:integer ;
+                   rdfs:comment "an integer number which shows the rank of the game in wargames" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasRankIncgs
+:hasRankIncgs rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdf:type owl:FunctionalProperty ;
+              rdfs:domain :Rank ;
+              rdfs:range xsd:integer ;
+              rdfs:comment "an integer number which shows the rank of the game in cgs games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasReimplemented
+:hasReimplemented rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdfs:domain :Game ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "shows that if the game has reimplemented or not" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasStdDev
+:hasStdDev rdf:type owl:DatatypeProperty ;
+           rdfs:domain :analysis ;
+           rdfs:range xsd:integer ;
+           rdfs:comment "The standard deviation of the BayesAvgRating indicates the degree of variability or dispersion of the ratings around the average. A higher standard deviation suggests more variability in user ratings, indicating that opinions about the game may be more diverse." .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasSubDescription
+:hasSubDescription rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf owl:topDataProperty ;
+                   rdf:type owl:FunctionalProperty ;
+                   rdfs:domain :SubCategory ;
+                   rdfs:range xsd:string ;
+                   rdfs:comment "shows the Description of the subcategory" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasSubTitle
+:hasSubTitle rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdf:type owl:FunctionalProperty ;
+             rdfs:domain :SubCategory ;
+             rdfs:range xsd:string ;
+             rdfs:comment "shows the title of the subcategory" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasSubid
+:hasSubid rdf:type owl:DatatypeProperty ;
+          rdfs:subPropertyOf owl:topDataProperty ;
+          rdf:type owl:FunctionalProperty ;
+          rdfs:domain :SubCategory ;
+          rdfs:range xsd:integer ;
+          rdfs:comment "shows the id for the subcategory" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasThemeDescription
+:hasThemeDescription rdf:type owl:DatatypeProperty ;
+                     rdfs:subPropertyOf owl:topDataProperty ;
+                     rdfs:domain :Theme ;
+                     rdfs:range xsd:string ;
+                     rdfs:comment "shows the description of the theme" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasThemeLink
+:hasThemeLink rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf owl:topDataProperty ;
+              rdfs:domain :Theme ;
+              rdfs:range xsd:string ;
+              rdfs:comment "shows the link of the theme" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasThemeTitle
+:hasThemeTitle rdf:type owl:DatatypeProperty ;
+               rdfs:subPropertyOf owl:topDataProperty ;
+               rdf:type owl:FunctionalProperty ;
+               rdfs:domain :Theme ;
+               rdfs:range xsd:integer ;
+               rdfs:comment "shows the theme title of the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasUsername
+:hasUsername rdf:type owl:DatatypeProperty ;
+             rdfs:subPropertyOf owl:topDataProperty ;
+             rdfs:domain :User ;
+             rdfs:range xsd:string ;
+             rdfs:comment "shows the username of the person who voted the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//hasYearPublished
+:hasYearPublished rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf owl:topDataProperty ;
+                  rdfs:domain :Year ;
+                  rdfs:range xsd:integer ;
+                  rdfs:comment "the year that the game published" .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Artist
+:Artist rdf:type owl:Class ;
+        rdfs:subClassOf :Constructor .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//BoardGame
+:BoardGame rdf:type owl:Class ;
+           rdfs:subClassOf :Game .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Category
+:Category rdf:type owl:Class ;
+          rdfs:comment "shows the category of each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Community
+:Community rdf:type owl:Class ;
+           rdfs:subClassOf [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasComAgeRec ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:integer
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasComBestPlayers ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:integer
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasComMaxPlaytime ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:integer
+                           ] ,
+                           [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasComMinPlaytime ;
+                             owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onDataRange xsd:integer
+                           ] ;
+           rdfs:comment "shows the community (the people who played the game) suggestion about the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Constructor
+:Constructor rdf:type owl:Class ;
+             rdfs:comment "contains the publishers , the artists and the designers of the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Designer
+:Designer rdf:type owl:Class ;
+          rdfs:subClassOf :Constructor .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Game
+:Game rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasMechanics ;
+                        owl:allValuesFrom :Mechanic
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasConstructor ;
+                        owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onClass :Constructor
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasDescription ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasImage ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasName ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Mechanic
+:Mechanic rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasMectitle ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasMecDescription ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasMecLink ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:string
+                          ] ;
+          rdfs:comment "contains the mechanics of each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Popularity
+:Popularity rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasNumOwned ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasNumWant ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasNumWish ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ;
+            rdfs:comment "shows the number of people who own the game and number of people who want the game and the number of people who wish to buy the game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Publisher
+:Publisher rdf:type owl:Class ;
+           rdfs:subClassOf :Constructor .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Rank
+:Rank rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankINBoardgames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInAbstracts ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInChildrensgames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInFamilygames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInPartygames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInStrategygames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInThematic ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankInWargames ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ,
+                      [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasRankIncgs ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ;
+      rdfs:comment "shows rank of each game in different area" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Rate
+:Rate rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasUser ;
+                        owl:allValuesFrom :User
+                      ] ;
+      rdfs:comment "contains the rate of the games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Requirment
+:Requirment rdf:type owl:Class ;
+            rdfs:subClassOf [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasMaxPlayers ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasMinPlayers ;
+                              owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasManufacturerAgeRecommendation ;
+                              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty :hasManufacturerStatedPlayTime ;
+                              owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                              owl:onDataRange xsd:integer
+                            ] ;
+            rdfs:comment "shows the manufacturer sugestions for each game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//SubCategory
+:SubCategory rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasSubDescription ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasSubTitle ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasSubid ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onDataRange xsd:integer
+                             ] ;
+             rdfs:comment "shows the subcategory of the board game" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Theme
+:Theme rdf:type owl:Class ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasThemeDescription ;
+                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onDataRange xsd:string
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :hasThemeLink ;
+                         owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                         owl:onDataRange xsd:string
+                       ] ;
+       rdfs:comment "contains the Themes of the Games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//User
+:User rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasUsername ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:string
+                      ] ;
+      rdfs:comment "contains the users who voted for the games" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Year
+:Year rdf:type owl:Class ;
+      rdfs:subClassOf [ rdf:type owl:Restriction ;
+                        owl:onProperty :hasYearPublished ;
+                        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                        owl:onDataRange xsd:integer
+                      ] ;
+      rdfs:comment "the year that the game published" .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//analysis
+:analysis rdf:type owl:Class ;
+          rdfs:subClassOf [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasAvgRating ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:float
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasBayesAvgRating ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:float
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasGameWeight ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:float
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasNumberOfUserRatings ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:integer
+                          ] ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty :hasStdDev ;
+                            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onDataRange xsd:float
+                          ] ;
+          rdfs:comment "shows the statistic data about the game" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatAbstract
+:CatAbstract rdf:type owl:NamedIndividual ,
+                      :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatCGS
+:CatCGS rdf:type owl:NamedIndividual ,
+                 :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatChildrens
+:CatChildrens rdf:type owl:NamedIndividual ,
+                       :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatFamily
+:CatFamily rdf:type owl:NamedIndividual ,
+                    :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatParty
+:CatParty rdf:type owl:NamedIndividual ,
+                   :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatStrategy
+:CatStrategy rdf:type owl:NamedIndividual ,
+                      :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatThematic
+:CatThematic rdf:type owl:NamedIndividual ,
+                      :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//CatWar
+:CatWar rdf:type owl:NamedIndividual ,
+                 :Category .
+
+
+###  http://www.semanticweb.org/kimiya/ontologies/2023/11//Die_Macher
+:Die_Macher rdf:type owl:NamedIndividual ,
+                     :BoardGame .
+
+
+###  Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi
