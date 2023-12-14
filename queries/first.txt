@@ -1,0 +1,8 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+SELECT ?name ?ratings ?username WHERE{
+    ?boardgame bg:hasName 		?name;
+               bg:hasRating 	?rate.
+    ?rate	   bg:hasAllRatings ?ratings;
+               bg:hasUser		?user.
+    ?user	   bg:hasUsername	?username
+}

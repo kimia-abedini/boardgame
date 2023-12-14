@@ -1,0 +1,10 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+SELECT ?BGGId ?name ?mectitle ?mecdescription ?meclink WHERE{
+    ?boardgame	bg:hasName				?name;
+                bg:hasMechanics			?mechanic.
+    ?mechanic	bg:hasMectitle			?mectitle;
+              	bg:hasMecDescription 	?mecdescription;
+                bg:hasMecLink			?meclink.
+    BIND(xsd:int(SUBSTR(STR(?boardgame), 62)) AS ?BGGId)
+}
+ORDER BY ?BGGId
