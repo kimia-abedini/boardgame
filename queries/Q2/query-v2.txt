@@ -1,0 +1,28 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# v2-dynamic version: Returns the exact category of each boardgame with reagaring to find the minimum rank inside the chart of each maincategory it has.
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT ?name ?category ?val WHERE {
+    {
+        SELECT ?name (MIN(?value) AS ?val) WHERE {
+                ?boardGame  bg:hasRanks ?ranks;
+                            bg:hasName  ?name.
+                ?ranks		?property  ?value.
+                FILTER(?property not in (rdf:type, owl:topDataProperty, bg:hasRankINBoardgames) && ?value != "21926"^^xsd:int)
+            }
+            GROUP BY ?name
+          HAVING (?val <= 100)
+          ORDER BY ?val
+    }
+    ?boardGame1 rdf:type   bg:Game;
+            	bg:hasRanks ?ranks1;
+                bg:hasName  ?name.
+    ?ranks1     ?cat   		?val.
+    
+    FILTER(?cat != owl:topDataProperty)
+    BIND(SUBSTR(STR(?cat), 62) AS ?category)
+}
+ORDER BY ?category

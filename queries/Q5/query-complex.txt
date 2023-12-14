@@ -1,0 +1,35 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+
+# ASK if the avg ratings before 2000 is higher than the avg ratings after 2000 or not.
+
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ASK WHERE {
+    {
+        SELECT (AVG(xsd:float(?rating)) AS ?bf_avg_rating) {
+            ?boardGame 	rdf:type bg:Game;
+                        bg:publishedIn	?date;
+                        bg:hasRating ?ratings.
+            ?ratings 	bg:hasAllRatings ?rating.
+            ?date		bg:hasYearPublished ?year.
+
+            FILTER(?year <= "2000"^^xsd:int)
+        }
+        GROUP BY ?boardGame
+    }
+    
+        {
+        SELECT (AVG(xsd:float(?rating)) AS ?af_avg_rating) {
+            ?boardGame 	rdf:type bg:Game;
+                        bg:publishedIn	?date;
+                        bg:hasRating ?ratings.
+            ?ratings 	bg:hasAllRatings ?rating.
+            ?date		bg:hasYearPublished ?year.
+
+            FILTER(?year > "2000"^^xsd:int)
+        }
+        GROUP BY ?boardGame
+    }
+
+    FILTER(?bf_avg_rating > ?af_avg_rating)
+}

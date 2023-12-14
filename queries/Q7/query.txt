@@ -1,0 +1,15 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Returns the Games with high differece between user's opinion. (StdDev >= 2)
+
+SELECT ?boardGame ?name ?stdDev WHERE {
+	?boardGame 	rdf:type bg:Game;
+            	bg:hasName ?name;
+             	bg:hasAnalysis ?analysis.
+    ?analysis 	bg:hasStdDev ?stdDev.
+    
+    FILTER (?stdDev >= "2.0"^^xsd:float)
+}
+ORDER BY DESC(?stdDev)

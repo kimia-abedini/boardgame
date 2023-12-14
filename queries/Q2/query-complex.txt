@@ -1,0 +1,30 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Return the games which are in top 100 in more than one category
+
+SELECT ?name (GROUP_CONCAT(?category;separator=', ') AS ?categories) WHERE {
+    {
+        SELECT   ?name (MIN(?value) AS ?val) WHERE {
+                ?boardGame   bg:hasRanks ?ranks;
+                            bg:hasName  ?name.
+                ?ranks    ?property  ?value.
+                FILTER(?property not in (rdf:type, bg:hasRankINBoardgames))
+            }
+            GROUP BY ?name
+          HAVING (?val <= 100)
+          ORDER BY ?val
+    }
+    ?boardGame1 rdf:type   bg:Game;
+            bg:hasRanks ?ranks1;
+                bg:hasName  ?name.
+    ?ranks1       ?property1   ?value1.
+  
+    FILTER(?value1 = ?val && ?property1 != bg:hasRankINBoardgames)
+    BIND(SUBSTR(STR(?property1), 62) AS ?category)
+}
+GROUP BY ?name
+HAVING(COUNT(?boardGame1) > "2"^^xsd:int)
+ORDER BY ?category

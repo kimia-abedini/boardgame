@@ -1,0 +1,33 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Return the mechanic details related to each game. As there is multiple mechanics per game, we Group Concat them and gave them output form to be suitable for web rendering.
+# The format is
+#title: title 1
+#description: description 1
+#link: link 1
+#----
+#title: title 2
+#description: description 2
+#link: link 2
+
+
+SELECT ?BGGId (
+    GROUP_CONCAT(DISTINCT 
+      CONCAT(
+                "title: ", ?mectitle, "\n",
+                "description: ", ?mecdescription, "\n",
+                "link: ", ?meclink,
+                "\n----"
+      ); SEPARATOR="\n") AS ?mechanics_detail
+)
+WHERE {
+  ?boardgame	bg:hasMechanics			?mechanic.
+  ?mechanic		bg:hasMectitle			?mectitle;
+                bg:hasMecDescription 	?mecdescription;
+                bg:hasMecLink			?meclink.
+  BIND(xsd:int(SUBSTR(STR(?boardgame), 62)) AS ?BGGId)
+}
+GROUP BY ?BGGId
+ORDER BY ?BGGId
+

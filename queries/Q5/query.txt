@@ -1,0 +1,18 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+
+# Returns average ratings of each game that published before 2000 
+
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?name (AVG(xsd:float(?rating)) AS ?avg_rating) WHERE {
+	?boardGame 	rdf:type bg:Game;
+            	bg:hasName	?name;
+             	bg:publishedIn	?date;
+				bg:hasRating ?ratings.
+    ?ratings 	bg:hasAllRatings ?rating.
+    ?date		bg:hasYearPublished ?year.
+    
+    FILTER(?year <= "2000"^^xsd:int)
+}
+GROUP BY ?name
+ORDER BY DESC(?avg_rating)

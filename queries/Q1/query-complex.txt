@@ -1,0 +1,25 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Show users rating to different games, and sorted by their highly liked games (Rating >= 7)
+# Also in this query we calculate the avg_rank that given by each user, and returns if the difference between avg and rating is higgher than 3 => we can notice s/he really loves this game :)
+
+SELECT ?username ?name ?ratings ?avg_rating WHERE {
+    
+    {
+        SELECT ?user (AVG(xsd:float(?rat)) AS ?avg_rating) WHERE {
+        	?rate		bg:hasAllRatings 	?rat;
+						bg:hasUser			?user.
+        }
+        GROUP BY ?user
+    }
+    
+    ?boardgame	bg:hasName 			?name;
+               	bg:hasRating 		?rate.
+    ?rate		bg:hasAllRatings 	?ratings;
+				bg:hasUser			?user.
+    ?user		bg:hasUsername		?username
+    
+    FILTER(?ratings >= "7.0"^^xsd:float && ?ratings - ?avg_rating > "3"^^xsd:float)
+}
+ORDER BY ?username

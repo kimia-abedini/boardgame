@@ -1,0 +1,20 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Returns the mostly wanted games, here the term "mostly wanted" means the games with (wanted + wished >= owned && participate in the KickStarted program => we expect we don't have any popular game through here)
+
+SELECT ?name WHERE {
+	?boardGame 		rdf:type bg:Game;
+            		bg:hasPopularity ?popularity;
+              		bg:hasKickstarted ?isKickStarted;
+ 					bg:hasName ?name.
+    
+    ?popularity 	bg:hasNumOwned ?owned;
+    				bg:hasNumWant ?wished;
+        			bg:hasNumWant ?want.
+    
+    FILTER(?wished + ?want > ?owned && ?isKickStarted = "1"^^xsd:int)
+}
+
+

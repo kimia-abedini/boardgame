@@ -1,0 +1,19 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+## Games are not good for children, we calculate the difference between the manufacturer suggested age and the community suggested, then if the diff is higher than 5 => this game is not good for children and manufacturer should revised the age for the game.
+
+SELECT ?name ?community_suggested_age ?manufacturer_suggested_age WHERE{
+    ?boardgame		bg:hasName							?name;
+                	bg:hasCommunity						?community;
+                	bg:hasRequirement					?requirements.
+    ?community		bg:hasComAgeRec						?community_suggested_age.
+    ?requirements	bg:hasManufacturerAgeRecommendation	?manufacturer_suggested_age.   
+	
+    BIND(xsd:int(?community_suggested_age - xsd:float(?manufacturer_suggested_age)) AS ?diff)
+    FILTER(?diff > "5"^^xsd:int && ?manufacturer_suggested_age != "0"^^xsd:int)
+}
+
+ORDER BY DESC(?diff)
+
+

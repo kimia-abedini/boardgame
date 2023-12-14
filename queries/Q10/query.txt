@@ -1,0 +1,19 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# (exploring query) Returns the popular games, here the term "popular" means the games with (wanted + wished + owned >= 40.000)
+
+SELECT ?boardGame ?name ?popularityLabel WHERE {
+	?boardGame 		rdf:type bg:Game;
+            		bg:hasPopularity ?popularity;
+ 					bg:hasName ?name.
+    
+    ?popularity 	bg:hasNumOwned ?owned;
+    				bg:hasNumWant ?wished;
+        			bg:hasNumWant ?want.
+    
+    BIND(IF(?owned + ?wished + ?want > 40000, "Popular", "NOT Popular") AS ?popularityLabel)
+}
+
+

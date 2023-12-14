@@ -1,0 +1,50 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Try to setup "SIMPLE" recomendation system for specific user based on the category s/he votes mostly, then returns the top games in that category among first 200, that s/he never vote for them.
+
+# We go ahead for user "LurkingMeeple" in this Example
+
+SELECT ?name WHERE {
+    {
+        SELECT ?cat (GROUP_CONCAT(?name; SEPARATOR=",") AS ?games) WHERE {
+            {
+                SELECT ?name (MIN(?value) AS ?val) WHERE {
+                        ?boardGame  bg:hasRanks ?ranks;
+                                    bg:hasName  ?name.
+                        ?ranks		?property  ?value.
+                        FILTER(?property not in (rdf:type, owl:topDataProperty, bg:hasRankINBoardgames) && ?value != "21926"^^xsd:int)
+                    }
+                    GROUP BY ?name
+            }    				
+
+            ?boardGame 	rdf:type   		bg:Game;
+                        bg:hasRanks 	?ranks1;
+                        bg:hasRating 	?ratings;
+                        bg:hasName  	?name.
+            ?ranks1     ?cat   			?val.
+
+            ?ratings	bg:hasUser	?user.
+            ?user 		bg:hasUsername  "LurkingMeeple"^^xsd:string.
+
+            FILTER(?cat != owl:topDataProperty)
+        }
+        GROUP BY ?cat
+        HAVING(COUNT(?cat) > 5)
+        ORDER BY DESC(COUNT(?cat))
+        LIMIT 1
+	}
+    
+    ?board_game bg:hasRanks ?rs;
+                bg:hasName	?name.
+    ?rs 		?cat		?rate.
+    
+    FILTER (?rate <= "200"^^xsd:int)
+    
+    FILTER NOT EXISTS {
+        FILTER CONTAINS(?games, ?name)
+  	}
+}
+ORDER BY ?rate

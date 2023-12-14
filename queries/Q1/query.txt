@@ -1,0 +1,13 @@
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+
+# Show users rating to different games, and sorted by their highly liked games (Rating >= 7)
+
+SELECT ?username ?name ?ratings WHERE{
+    ?boardgame	bg:hasName 			?name;
+               	bg:hasRating 		?rate.
+    ?rate		bg:hasAllRatings 	?ratings;
+				bg:hasUser			?user.
+    ?user		bg:hasUsername		?username
+    FILTER(?ratings >= "7.0"^^xsd:float)
+}
+ORDER BY ?username

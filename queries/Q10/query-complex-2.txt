@@ -1,0 +1,21 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Our expection about query-complex is correct
+
+ASK WHERE {
+	?boardGame 		rdf:type bg:Game;
+            		bg:hasPopularity ?popularity;
+              		bg:hasKickstarted ?isKickStarted;
+ 					bg:hasName ?name.
+    
+    ?popularity 	bg:hasNumOwned ?owned;
+    				bg:hasNumWant ?wished;
+        			bg:hasNumWant ?want.
+    # We can directly use the statement w/o binding new variable as popularityLabel.
+    BIND(IF(?owned + ?wished + ?want > 40000, "Popular", "NOT Popular") AS ?popularityLabel)
+    FILTER(?wished + ?want > ?owned && ?isKickStarted = "1"^^xsd:int && ?popularityLabel = "Popular"^^xsd:string)
+}
+
+

@@ -1,0 +1,28 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX bg: <http://www.dei.unipd.it/database2/boardGameOntology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+# Returns the diff between the reported rating and rate calculate by the user rates. using abs function to absolute difference value.
+
+SELECT ?name ?datasetAvgRating ?calculatedAvgRating ?diff WHERE {
+    
+    {
+        SELECT ?name (AVG(xsd:float(?rate)) AS ?calculatedAvgRating) WHERE {
+            ?boardGame 	rdf:type bg:Game;
+                        bg:hasName ?name;
+             			bg:hasRating ?ratings.
+            ?ratings 	bg:hasAllRatings ?rate.
+        }
+        GROUP BY ?name
+    }
+    
+	?boardGame 	rdf:type bg:Game;
+            	bg:hasName ?name;
+             	bg:hasAnalysis ?analysis.
+
+    ?analysis 	bg:hasAvgRating ?datasetAvgRating.
+    
+    BIND(xsd:float(abs(?datasetAvgRating - ?calculatedAvgRating)) AS ?diff)
+}
+ORDER BY DESC(?diff)
+
