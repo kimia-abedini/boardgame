@@ -3,7 +3,7 @@
 A comprehensive database and ontology system for board games, featuring detailed categorization of mechanics, themes, subcategories, and user ratings from BoardGameGeek (BGG).
 
 
-### 👩‍🎓📚 this project
+### 👩‍🎓📚 This Project
 the Project of Graph database Prof. Gianmaria Silvello
 University of Padova 2023-24
 
